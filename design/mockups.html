@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Style mockups</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Unbounded:wght@500;700;900&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#e9e7e2;font-family:"Inter Tight",sans-serif;padding:40px;display:flex;gap:44px;justify-content:center;flex-wrap:wrap}
+body.single{padding:0;background:none;display:block}
+.col{display:flex;flex-direction:column;gap:14px;align-items:center}
+.label{font:600 15px "Inter Tight";color:#3a3833;text-align:center}
+.label small{display:block;font-weight:400;color:#77746c;margin-top:2px}
+.phone{width:390px;height:844px;border-radius:46px;overflow:hidden;position:relative;box-shadow:0 30px 60px rgba(40,30,10,.22),0 0 0 10px #1d1c1a}
+.single .phone{border-radius:0;box-shadow:none}
+.scr{position:absolute;inset:0;overflow:hidden}
+.status{height:48px;display:flex;justify-content:space-between;align-items:center;padding:6px 30px 0;font:600 15px "Inter Tight"}
+.tabs{position:absolute;left:0;right:0;bottom:0;height:86px;display:flex;justify-content:space-around;align-items:flex-start;padding-top:12px}
+.tab{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;font-weight:600;opacity:.5}
+.tab.on,.tab.add{opacity:1}
+.tab i{width:22px;height:22px;border:2px solid currentColor;border-radius:6px;display:block}
+.tab.add i{width:50px;height:50px;border:0;border-radius:50%;margin-top:-14px;position:relative}
+.tab.add i:before,.tab.add i:after{content:"";position:absolute;left:50%;top:50%;width:20px;height:3px;background:currentColor;transform:translate(-50%,-50%);border-radius:2px}
+.tab.add i:after{transform:translate(-50%,-50%) rotate(90deg)}
+.av{width:28px;height:28px;border-radius:50%;display:inline-grid;place-items:center;font:700 11px "Inter Tight";color:#fff;margin-left:-8px;border:2px solid var(--avb,#fff)}
+.av:first-child{margin-left:0}
+.poster{position:relative;overflow:hidden}
+.poster svg{position:absolute;inset:0;width:100%;height:100%}
+
+/* ---------- 1 SALON: bright gallery ---------- */
+.salon{background:#fbfaf7;color:#1a1916}
+.salon .top{padding:6px 22px 0;display:flex;justify-content:space-between;align-items:baseline}
+.salon h1{font:400 46px/1 "Instrument Serif";letter-spacing:-.5px}
+.salon h1 em{color:#e8432b}
+.salon .me{width:34px;height:34px;border-radius:50%;background:#e8432b;color:#fff;display:grid;place-items:center;font:600 13px "Inter Tight"}
+.salon .seg{display:flex;gap:18px;padding:14px 22px 0;font:500 14px "Inter Tight";color:#8a8780}
+.salon .seg b{color:#1a1916;border-bottom:2px solid #e8432b;padding-bottom:4px;font-weight:600}
+.salon .hero{margin:16px 22px 0}
+.salon .hero .poster{height:300px}
+.salon .meta{display:flex;justify-content:space-between;align-items:flex-start;margin-top:12px}
+.salon .meta h2{font:400 34px/1 "Instrument Serif"}
+.salon .meta p{font-size:13px;color:#6f6c65;margin-top:4px}
+.salon .date{text-align:right;font:600 12px "Inter Tight";letter-spacing:.2px}
+.salon .date b{display:block;font:400 34px/1 "Instrument Serif";color:#e8432b}
+.salon .who{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:13px;color:#6f6c65}
+.salon .row{display:flex;gap:12px;align-items:center;margin:0 22px;padding:14px 0;border-top:1px solid #e6e3dc}
+.salon .row:first-of-type{margin-top:18px}
+.salon .row .poster{width:62px;height:62px;flex:none}
+.salon .row h3{font:400 23px/1.05 "Instrument Serif"}
+.salon .row p{font-size:12.5px;color:#6f6c65;margin-top:3px}
+.salon .pill{margin-left:auto;font:600 11.5px "Inter Tight";border:1.5px solid #1a1916;border-radius:999px;padding:6px 10px;white-space:nowrap}
+.salon .pill.hot{background:#e8432b;border-color:#e8432b;color:#fff}
+.salon .tabs{background:#fbfaf7;border-top:1px solid #e6e3dc;color:#1a1916}
+.salon .tab.add i{background:#1a1916;color:#fbfaf7}
+
+/* ---------- 2 INTERVAL: colour-washed ---------- */
+.interval{background:linear-gradient(170deg,#f3e6ff 0%,#ffe3d6 45%,#e0f1ff 100%);color:#2a1d3a}
+.interval .top{padding:4px 22px 0;display:flex;justify-content:space-between;align-items:center}
+.interval h1{font:400 40px/1 "Fraunces";font-style:italic;letter-spacing:-.5px}
+.interval .me{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.6);display:grid;place-items:center;font:600 13px "DM Sans";backdrop-filter:blur(8px)}
+.interval .hi{padding:8px 22px 0;font:400 15px "DM Sans";color:#6b5a7d}
+.interval .card{margin:14px 16px 0;border-radius:28px;overflow:hidden;position:relative;box-shadow:0 18px 40px rgba(90,40,120,.18)}
+.interval .card .poster{height:330px}
+.interval .card .glass{position:absolute;left:12px;right:12px;bottom:12px;border-radius:20px;background:rgba(255,255,255,.72);backdrop-filter:blur(14px);padding:14px 16px}
+.interval .glass h2{font:600 26px/1.05 "Fraunces"}
+.interval .glass p{font:400 13px "DM Sans";color:#5b4c6b;margin-top:3px}
+.interval .glass .foot{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.interval .sticker{position:absolute;top:14px;right:14px;background:#fff;border-radius:999px;padding:7px 12px;font:700 12px "DM Sans";color:#7a2fd0}
+.interval .btn{font:700 12.5px "DM Sans";background:#2a1d3a;color:#fff;border-radius:999px;padding:8px 14px}
+.interval .mini{display:flex;gap:12px;padding:16px 16px 0;overflow:hidden}
+.interval .mini .m{flex:none;width:170px;border-radius:22px;overflow:hidden;background:rgba(255,255,255,.65)}
+.interval .mini .poster{height:110px}
+.interval .mini .t{padding:10px 12px 12px}
+.interval .mini h3{font:600 17px/1.1 "Fraunces"}
+.interval .mini p{font:400 12px "DM Sans";color:#6b5a7d;margin-top:3px}
+.interval .tabs{background:rgba(255,255,255,.7);backdrop-filter:blur(16px);color:#2a1d3a;font-family:"DM Sans"}
+.interval .tab.add i{background:linear-gradient(135deg,#7a2fd0,#ff6a4d);color:#fff}
+
+/* ---------- 3 PLUS ONE: pop ---------- */
+.plus{background:#fff8ec;color:#141414;font-family:"DM Sans"}
+.plus .top{padding:2px 20px 0;display:flex;justify-content:space-between;align-items:center}
+.plus h1{font:900 34px/1 "Unbounded";letter-spacing:-1px}
+.plus h1 span{display:inline-block;background:#c6f432;padding:0 8px;border-radius:12px;transform:rotate(-4deg);margin-left:4px}
+.plus .me{width:38px;height:38px;border-radius:12px;background:#3d5cff;color:#fff;display:grid;place-items:center;font:700 13px "Unbounded"}
+.plus .chips{display:flex;gap:8px;padding:14px 20px 0}
+.plus .chip{font:700 13px "DM Sans";padding:8px 14px;border-radius:999px;border:2px solid #141414}
+.plus .chip.on{background:#141414;color:#fff8ec}
+.plus .big{margin:14px 16px 0;border-radius:30px;background:#3d5cff;color:#fff;overflow:hidden;position:relative}
+.plus .big .poster{height:230px;margin:10px 10px 0;border-radius:22px}
+.plus .big .t{padding:12px 18px 16px}
+.plus .big h2{font:700 25px/1.05 "Unbounded"}
+.plus .big p{font-size:13.5px;opacity:.85;margin-top:4px}
+.plus .stk{position:absolute;z-index:2;top:0;right:22px;background:#ff5ca8;color:#fff;font:900 15px/1 "Unbounded";padding:16px 10px;border-radius:0 0 999px 999px;text-align:center}
+.plus .stk small{display:block;font:700 10px "DM Sans";margin-top:2px}
+.plus .acts{display:flex;gap:8px;margin-top:12px}
+.plus .b{font:700 13px "DM Sans";padding:10px 14px;border-radius:14px;background:#fff;color:#141414}
+.plus .b.lime{background:#c6f432}
+.plus .b.ghost{background:rgba(255,255,255,.18);color:#fff}
+.plus .toast{position:absolute;left:16px;right:16px;top:700px;background:#141414;color:#fff;border-radius:18px;padding:12px 14px;display:flex;align-items:center;gap:10px;font:700 14px "DM Sans";transform:rotate(-1.5deg);box-shadow:0 12px 24px rgba(0,0,0,.25)}
+.plus .toast .av{--avb:#141414}
+.plus .list{padding:12px 16px 0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.plus .tile{border-radius:22px;padding:10px;color:#141414}
+.plus .tile .poster{height:100px;border-radius:16px}
+.plus .tile h3{font:700 15px/1.1 "Unbounded";margin-top:8px}
+.plus .tile p{font-size:12px;margin-top:3px}
+.plus .tabs{background:#fff8ec;border-top:2px solid #141414;color:#141414;font-family:"DM Sans"}
+.plus .tab.add i{background:#ff5ca8;color:#fff;border:2px solid #141414;border-radius:16px}
+</style>
+</head>
+<body>
+<script>
+// Generative abstract "posters" (no real artwork is used in the mockups).
+function rnd(seed){let s=seed;return()=>((s=Math.imul(s^s>>>15,2246822507)^Math.imul(s^s>>>13,3266489909))>>>0)/4294967296}
+function poster(seed,pal,style){
+ const r=rnd(seed*9301+49297);let g='';const [bg,...c]=pal;
+ g+=`<rect width="100" height="100" fill="${bg}"/>`;
+ if(style==='rings'){for(let i=0;i<7;i++)g+=`<circle cx="${30+r()*40}" cy="${30+r()*40}" r="${8+i*9}" fill="none" stroke="${c[i%c.length]}" stroke-width="${1+r()*3}"/>`}
+ else if(style==='bars'){for(let i=0;i<14;i++){const h=10+r()*80;g+=`<rect x="${i*7.2}" y="${100-h}" width="4" height="${h}" fill="${c[i%c.length]}"/>`}}
+ else if(style==='blob'){for(let i=0;i<4;i++)g+=`<circle cx="${r()*100}" cy="${r()*100}" r="${25+r()*30}" fill="${c[i%c.length]}" opacity=".85"/>`;g+=`<rect width="100" height="100" fill="url(#n${seed})" opacity=".18"/>`}
+ else if(style==='grid'){for(let x=0;x<6;x++)for(let y=0;y<6;y++){const v=r();if(v>.45)g+=`<${v>.75?'circle cx="'+(x*17+8.5)+'" cy="'+(y*17+8.5)+'" r="6.5"':'rect x="'+(x*17+2)+'" y="'+(y*17+2)+'" width="13" height="13"'} fill="${c[(x+y)%c.length]}"/>`}}
+ else if(style==='wave'){for(let i=0;i<9;i++){let d=`M0 ${15+i*10}`;for(let x=0;x<=100;x+=10)d+=` Q${x+5} ${15+i*10+(r()-.5)*22} ${x+10} ${15+i*10}`;g+=`<path d="${d}" fill="none" stroke="${c[i%c.length]}" stroke-width="2.2"/>`}}
+ else if(style==='split'){g+=`<path d="M0 0H100V${40+r()*30}L0 ${30+r()*40}Z" fill="${c[0]}"/><circle cx="${30+r()*40}" cy="${45+r()*15}" r="${14+r()*10}" fill="${c[1]}"/><rect x="8" y="80" width="${30+r()*50}" height="3" fill="${c[2]||c[0]}"/>`}
+ return `<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice"><defs><filter id="f${seed}"><feTurbulence baseFrequency=".9" numOctaves="2"/></filter><pattern id="n${seed}" width="100" height="100" patternUnits="userSpaceOnUse"><rect width="100" height="100" filter="url(#f${seed})"/></pattern></defs>${g}</svg>`;
+}
+const P=(seed,pal,style,cls='')=>`<div class="poster ${cls}">${poster(seed,pal,style)}</div>`;
+const av=(t,c)=>`<span class="av" style="background:${c}">${t}</span>`;
+const status=c=>`<div class="status" style="color:${c}"><span>9:41</span><span>●●● ▮</span></div>`;
+const tabs=(a,b,c)=>`<div class="tabs"><div class="tab on"><i></i>${a}</div><div class="tab"><i></i>${b}</div><div class="tab add"><i></i></div><div class="tab"><i></i>Friends</div><div class="tab"><i></i>${c}</div></div>`;
+
+const salon=`<div class="scr salon">${status('#1a1916')}
+ <div class="top"><h1>Salon<em>.</em></h1><div class="me">AK</div></div>
+ <div class="seg"><b>Booked</b><span>Ideas · 4 new</span><span>Been</span></div>
+ <div class="hero">${P(3,['#f0ece4','#e8432b','#1a1916','#c9c2b4'],'rings')}
+  <div class="meta"><div><h2>Kaito Morrow</h2><p>Modular synth, live · Café Oto</p></div><div class="date">THU<b>14</b>JAN</div></div>
+  <div class="who"><span>${av('AK','#e8432b')}${av('SL','#1a1916')}${av('JM','#8a8780')}</span>You, Sam and Jo · Doors 19:30</div></div>
+ <div class="row">${P(7,['#1a1916','#f0ece4','#e8432b'],'bars')}<div><h3>The Glass Archive</h3><p>Fri 22 Jan · Barbican Pit</p></div><span class="pill">2 in</span></div>
+ <div class="row">${P(11,['#e8432b','#fbfaf7','#1a1916'],'split')}<div><h3>Field Recordings</h3><p>Sat 6 Feb · Sound installation</p></div><span class="pill hot">Book?</span></div>
+ ${tabs('Diary','Ideas','Me')}</div>`;
+
+const interval=`<div class="scr interval">${status('#2a1d3a')}
+ <div class="top"><h1>Interval</h1><div class="me">AK</div></div>
+ <p class="hi">3 nights booked this month, 4 ideas waiting</p>
+ <div class="card">${P(5,['#4a1f8a','#ff6a4d','#ffb3d1','#7a2fd0','#ffd36e'],'blob')}
+  <span class="sticker">9 days to go</span>
+  <div class="glass"><h2>Saló Ensemble</h2><p>Durational piece, 4 hours · Southbank</p>
+   <div class="foot"><span>${av('AK','#7a2fd0')}${av('SL','#ff6a4d')}${av('+2','#2a1d3a')}</span><span class="btn">Booked</span></div></div></div>
+ <div class="mini">
+  <div class="m">${P(13,['#0f4c5c','#5fd3c6','#ffe3d6','#2a8a9b'],'wave')}<div class="t"><h3>Undertow</h3><p>Fri 22 Jan · 2 interested</p></div></div>
+  <div class="m">${P(17,['#ffd36e','#ff6a4d','#4a1f8a'],'grid')}<div class="t"><h3>A Room in Pieces</h3><p>Sat 6 Feb · Sam booked</p></div></div>
+ </div>
+ ${tabs('Diary','Ideas','Me')}</div>`;
+
+const plus=`<div class="scr plus">${status('#141414')}
+ <div class="top"><h1>Plus<span>One</span></h1><div class="me">AK</div></div>
+ <div class="chips"><span class="chip on">Going</span><span class="chip">Ideas 4</span><span class="chip">Been</span></div>
+ <div class="big"><span class="stk">9<small>DAYS</small></span>${P(21,['#141414','#c6f432','#ff5ca8','#3d5cff','#fff8ec'],'grid')}
+  <div class="t"><h2>Kaito Morrow</h2><p>Modular synth, live · Café Oto · Thu 14 Jan</p>
+   <div class="acts"><span class="b lime">I'm going</span><span class="b">Ticket</span><span class="b ghost">Share</span></div></div></div>
+ <div class="toast">${av('SL','#ff5ca8')}Sam's in for Kaito Morrow!</div>
+ <div class="list">
+  <div class="tile" style="background:#ff5ca8">${P(25,['#fff8ec','#141414','#3d5cff'],'rings')}<h3>Glass Archive</h3><p>Fri 22 Jan · 2 in</p></div>
+  <div class="tile" style="background:#c6f432">${P(29,['#3d5cff','#fff8ec','#ff5ca8'],'wave')}<h3>Undertow</h3><p>Sat 6 Feb · Who's in?</p></div>
+ </div>
+ ${tabs('Going','Ideas','Me')}</div>`;
+
+const shots={salon:[salon,'Salon','Bright gallery: white, one red accent, elegant serif'],interval:[interval,'Interval','Colour-washed: soft gradients picked up from each poster'],plus:[plus,'Plus One','Pop and playful: bold colour blocks, stickers, chunky type']};
+const only=new URLSearchParams(location.search).get('only');
+if(only){document.body.className='single';document.body.innerHTML=`<div class="phone">${shots[only][0]}</div>`}
+else document.body.innerHTML=Object.values(shots).map(([h,n,d])=>`<div class="col"><div class="phone">${h}</div><div class="label">${n}<small>${d}</small></div></div>`).join('');
+</script>
+</body>
+</html>
