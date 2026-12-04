@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Culture Diary</title>
+<meta name="theme-color" content="#2b3bf0">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Culture Diary">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#15131f,#f1f0f7);--mute:light-dark(#5d5b6c,#a4a2b6);
+ --line:light-dark(#e7e5ef,#2a2c3d);--card:light-dark(#ffffff,#161826);--band:#2b3bf0;--acc:#ff5a2c;--soft:light-dark(#f3f2f9,#1f2132);--warn:light-dark(#b42318,#ff8a7a)}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:env(safe-area-inset-bottom)}
+h1,h2,h3{font-family:"Big Shoulders Display",Impact,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+[hidden]{display:none!important}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(4vw,16px)}
+.btn{min-height:44px;padding:0 18px;border-radius:999px;border:0;font-weight:600;background:var(--soft);color:var(--ink);display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
+.btn.pri{background:var(--acc);color:#fff}
+.btn.wa{background:#1fae5b;color:#fff}
+.btn:disabled{opacity:.5;cursor:default}
+.link{background:none;border:0;color:inherit;text-decoration:underline;padding:8px 0;font-weight:500}
+input,select,textarea{width:100%;min-height:44px;border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;background:var(--card)}
+textarea{min-height:110px;resize:vertical}
+label{font-size:14px;font-weight:600}
+.msg{font-size:14px;color:var(--mute);min-height:1.2em}
+.msg.err{color:var(--warn)}
+/* top */
+.top{background:var(--band);color:#fff;padding:calc(env(safe-area-inset-top) + 18px) 0 26px}
+.bar{display:flex;align-items:center;gap:10px}
+.top h1{font-size:clamp(36px,9vw,56px);font-weight:800;flex:1}
+.top .btn:not(.pri){background:rgba(255,255,255,.16);color:#fff}
+.stub{margin-top:18px;display:grid;grid-template-columns:104px minmax(0,1fr);background:#fff;color:#15131f;border-radius:18px;min-height:170px;box-shadow:0 16px 36px rgba(0,0,30,.35);cursor:pointer;
+ -webkit-mask:radial-gradient(circle 12px at 104px 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 12px at 104px 100%,#0000 98%,#000) bottom/100% 51% no-repeat;
+ mask:radial-gradient(circle 12px at 104px 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 12px at 104px 100%,#0000 98%,#000) bottom/100% 51% no-repeat}
+.stub .d{background:color-mix(in srgb,var(--k) 13%,#fff);color:var(--k);display:flex;flex-direction:column;justify-content:center;align-items:center;border-right:3px dashed color-mix(in srgb,var(--k) 45%,#fff);text-align:center;font-weight:600;font-size:14px}
+.stub .d b{font:800 52px/1 "Big Shoulders Display",sans-serif}
+.stub .b{padding:18px 20px;display:flex;flex-direction:column;gap:4px}
+.stub .lab{font-size:13px;color:#5d5b6c;font-weight:600}
+.stub h2{font-size:clamp(28px,6vw,38px);font-weight:800}
+.stub .cd{margin-top:auto;font-weight:600;color:var(--k)}
+.stub.none{grid-template-columns:1fr;-webkit-mask:none;mask:none;place-items:center;text-align:center;padding:24px;color:#5d5b6c;cursor:default}
+/* filters */
+.chips{display:flex;gap:6px;overflow-x:auto;padding:18px 0 4px;scrollbar-width:none}
+.chip{flex:none;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:none;font-size:15px;font-weight:500}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip .n{opacity:.7;margin-left:4px}
+.month{font-size:26px;font-weight:700;margin:26px 0 10px;color:var(--mute)}
+/* cards */
+.ev{border:1.5px solid var(--line);border-radius:16px;margin-bottom:12px;background:var(--card);border-left:8px solid var(--k);scroll-margin-top:20px}
+.ev.flash{box-shadow:0 0 0 3px var(--acc)}
+.head{all:unset;box-sizing:border-box;display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;width:100%;padding:14px 14px 6px;cursor:pointer}
+.head:focus-visible{outline:3px solid var(--acc);outline-offset:-3px;border-radius:12px}
+.when{text-align:center;line-height:1}
+.when b{display:block;font:800 38px/1 "Big Shoulders Display",sans-serif}
+.when span{font-size:13px;color:var(--mute);font-weight:600}
+.tag{display:inline-block;font-size:12px;font-weight:600;color:var(--k);background:color-mix(in srgb,var(--k) 14%,transparent);padding:2px 9px;border-radius:999px;margin-right:6px}
+.what h3{font-size:24px;font-weight:700;margin:3px 0 2px}
+.what p{margin:0;color:var(--mute);font-size:15px}
+.ppl{padding:2px 14px 10px 82px;font-size:14px;display:flex;flex-wrap:wrap;gap:4px 14px}
+.ppl b{font-weight:600}
+.ppl .none{color:var(--mute)}
+.clash{margin:0 14px 10px 82px;font-size:14px;color:var(--warn);font-weight:500}
+.seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:0 14px 14px 82px}
+.seg button{min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:none;font-size:14px;font-weight:600;padding:0 4px}
+.seg button[aria-pressed=true]{background:var(--k);border-color:var(--k);color:#fff}
+.seg button.out[aria-pressed=true]{background:var(--mute);border-color:var(--mute)}
+.more{padding:0 14px 16px 82px;border-top:1.5px dashed var(--line);margin-top:2px;padding-top:14px}
+.more dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 16px;margin:0 0 14px;font-size:15px}
+.more dt{color:var(--mute)}.more dd{margin:0;overflow-wrap:anywhere}
+.more a{color:var(--k);font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.private{font-size:13px;color:var(--mute);margin:-8px 0 12px}
+.book{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:0 14px 14px 82px}
+.book .full{grid-column:1/-1}
+.empty{padding:36px 0;color:var(--mute);text-align:center}
+/* sheets */
+.veil{position:fixed;inset:0;background:rgba(5,6,20,.55);display:flex;justify-content:center;align-items:flex-start;padding:max(3vh,env(safe-area-inset-top)) 10px 20px;overflow-y:auto;z-index:9}
+.sheet{background:var(--bg);border-radius:20px;width:min(620px,100%);padding:22px;box-shadow:0 30px 80px rgba(0,0,0,.4)}
+.sheet h2{font-size:32px;font-weight:800;margin-bottom:6px}
+.sub{color:var(--mute);margin:0 0 14px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.f{grid-column:span 6;display:flex;flex-direction:column;gap:4px}
+.f.h{grid-column:span 3}.f.t{grid-column:span 2}
+.f label{white-space:nowrap}
+.choice{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.choice button{min-height:52px;border-radius:12px;border:1.5px solid var(--line);background:none;font-weight:600}
+.choice button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.foot{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;margin-top:20px}
+.sec{border-top:1.5px solid var(--line);padding:18px 0}
+.sec h3{font-size:24px;margin-bottom:6px}
+.sec p{margin:0 0 10px;font-size:15px;color:var(--mute)}
+.code{font:600 15px/1.4 ui-monospace,Menlo,monospace;background:var(--soft);padding:10px 12px;border-radius:10px;overflow-wrap:anywhere;margin-bottom:10px;user-select:all}
+ol.steps{margin:0 0 10px;padding-left:20px;font-size:15px}ol.steps li{margin-bottom:4px}
+.notice{background:var(--soft);border-radius:10px;padding:10px 12px;font-size:15px;margin-bottom:8px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-size:15px;max-width:min(92vw,520px);z-index:20;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+/* join */
+.join{min-height:100vh;background:var(--band);color:#fff;display:grid;place-items:center;padding:24px}
+.join .card{background:var(--bg);color:var(--ink);border-radius:22px;padding:26px;width:min(440px,100%)}
+.join h1{font-size:48px;font-weight:800;margin-bottom:6px}
+.join .f{margin-bottom:12px}
+@media(max-width:600px){
+ .head{grid-template-columns:48px minmax(0,1fr);gap:10px}
+ .ppl,.seg,.more,.clash,.book{padding-left:14px;margin-left:0}.clash{margin-left:14px}
+ .seg{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .f.h,.f.t{grid-column:span 3}
+ .stub{grid-template-columns:88px minmax(0,1fr);-webkit-mask:radial-gradient(circle 11px at 88px 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 11px at 88px 100%,#0000 98%,#000) bottom/100% 51% no-repeat;mask:radial-gradient(circle 11px at 88px 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 11px at 88px 100%,#0000 98%,#000) bottom/100% 51% no-repeat}
+ .stub .d b{font-size:44px}.sheet{padding:18px}}
+@media(prefers-reduced-motion:no-preference){.ev{transition:box-shadow .3s}}
+</style>
+</head>
+<body>
+
+<section class="join" id="joinView" hidden>
+ <div class="card">
+  <h1>Culture diary</h1>
+  <p class="sub" id="joinSub">Gigs, theatre, galleries and dinners, shared with your friends.</p>
+  <form id="joinForm" novalidate>
+   <div id="newBox">
+    <div class="f"><label for="jName">Your name</label><input id="jName" autocomplete="given-name" maxlength="30" placeholder="What friends call you"></div>
+   </div>
+   <div id="oldBox" hidden>
+    <div class="f"><label for="jPick">Who are you?</label><select id="jPick"></select></div>
+   </div>
+   <div class="f"><label for="jPin" id="jPinLab">Choose a 4-digit PIN</label><input id="jPin" inputmode="numeric" pattern="\d{4}" maxlength="4" autocomplete="off" placeholder="••••"></div>
+   <p class="msg" id="jMsg"></p>
+   <button class="btn pri" style="width:100%" id="jGo">Join</button>
+   <button type="button" class="link" id="jSwap">I’ve been here before</button>
+  </form>
+  <p id="noCode" hidden>Ask a friend to send you the group link, then open it on this phone.</p>
+ </div>
+</section>
+
+<div id="appView" hidden>
+ <header class="top">
+  <div class="wrap">
+   <div class="bar">
+    <h1>Culture diary</h1>
+    <button class="btn" id="meBtn" aria-label="Settings">Me</button>
+   </div>
+   <button class="btn pri" id="addBtn" style="margin-top:10px;width:100%;min-height:52px;font-size:17px">+ Add something</button>
+   <div id="next"></div>
+  </div>
+ </header>
+ <main class="wrap">
+  <div class="chips" id="chips" role="toolbar" aria-label="Filter"></div>
+  <div id="list"><p class="empty">Loading…</p></div>
+ </main>
+</div>
+
+<div class="veil" id="addVeil" hidden>
+ <form class="sheet" id="addForm" novalidate>
+  <h2 id="addTitle">Add something</h2>
+  <div id="step1">
+   <p class="sub">Paste a Dice, RA or venue link, the share text, or a ticket email. A screenshot of the ticket works too.</p>
+   <textarea id="paste" placeholder="Paste here"></textarea>
+   <div class="row" style="margin-top:10px">
+    <label class="btn" for="shots" style="font-size:16px">Add screenshot</label>
+    <input type="file" id="shots" accept="image/*" multiple hidden>
+    <span class="msg" id="shotMsg" style="align-self:center"></span>
+   </div>
+   <p class="msg" id="readMsg"></p>
+   <div class="foot">
+    <button type="button" class="link" id="byHand">Fill in by hand</button>
+    <span style="flex:1"></span>
+    <button type="button" class="btn" data-close>Cancel</button>
+    <button type="button" class="btn pri" id="readBtn">Next</button>
+   </div>
+  </div>
+  <div id="step2" hidden>
+   <p class="sub" id="step2Sub">Check the details.</p>
+   <div class="grid">
+    <div class="f"><label for="e_title">What</label><input id="e_title" maxlength="120" placeholder="Artist, show, exhibition or restaurant"></div>
+    <div class="f h"><label for="e_kind">Type</label><select id="e_kind"></select></div>
+    <div class="f h"><label for="e_date">Date</label><input id="e_date" type="date"></div>
+    <div class="f t"><label for="e_doors">Doors</label><input id="e_doors" type="time"></div>
+    <div class="f t"><label for="e_start">Starts</label><input id="e_start" type="time"></div>
+    <div class="f t"><label for="e_end">Ends</label><input id="e_end" type="time"></div>
+    <div class="f h"><label for="e_venue">Venue</label><input id="e_venue" maxlength="120"></div>
+    <div class="f h"><label for="e_address">Address</label><input id="e_address" maxlength="200"></div>
+    <div class="f"><label for="e_url">Link</label><input id="e_url" type="url" placeholder="https://"></div>
+    <div class="f"><label for="e_notes">Notes</label><textarea id="e_notes" style="min-height:70px" maxlength="1000" placeholder="Support act, last entry, who to meet…"></textarea></div>
+   </div>
+   <div id="stageBox" style="margin-top:16px">
+    <label>Where are you at?</label>
+    <div class="choice" id="stage" style="margin-top:6px">
+     <button type="button" data-s="in" aria-pressed="true">Interested<br><small style="font-weight:400">Who’s in?</small></button>
+     <button type="button" data-s="booked" aria-pressed="false">Booked<br><small style="font-weight:400">Got my ticket</small></button>
+    </div>
+    <div class="grid" id="bookBox" hidden style="margin-top:12px">
+     <div class="f h"><label for="b_seats">Seats / tickets</label><input id="b_seats" maxlength="120" placeholder="1 × standing"></div>
+     <div class="f h"><label for="b_platform">Ticket is in</label><input id="b_platform" maxlength="60" placeholder="DICE, RA app…"></div>
+     <div class="f h"><label for="b_ref">Booking ref</label><input id="b_ref" maxlength="80"></div>
+     <div class="f h"><label for="b_price">Price</label><input id="b_price" maxlength="40"></div>
+     <p class="private f">Only you can see your booking ref and price.</p>
+    </div>
+   </div>
+   <p class="msg" id="saveMsg"></p>
+   <div class="foot">
+    <button type="button" class="btn" id="delBtn" hidden>Delete</button>
+    <span style="flex:1"></span>
+    <button type="button" class="btn" data-close>Cancel</button>
+    <button type="submit" class="btn pri" id="saveBtn">Save</button>
+   </div>
+  </div>
+  <div id="step3" hidden>
+   <p class="sub" id="doneText">Added. Everyone in the diary has been notified.</p>
+   <p class="msg err" id="doneClash"></p>
+   <div class="foot" style="justify-content:flex-start">
+    <a class="btn wa" id="waBtn" target="_blank" rel="noopener">Tell the WhatsApp group</a>
+    <button type="button" class="btn" data-close>Done</button>
+   </div>
+  </div>
+ </form>
+</div>
+
+<div class="veil" id="meVeil" hidden>
+ <div class="sheet" role="dialog" aria-labelledby="meTitle">
+  <div class="bar"><h2 id="meTitle" style="flex:1">Hi <span id="meName"></span></h2><button class="btn" data-close>Close</button></div>
+  <div id="notices"></div>
+  <div class="sec" id="installSec">
+   <h3>Put it on your home screen</h3>
+   <p id="installText"></p>
+  </div>
+  <div class="sec">
+   <h3>Notifications</h3>
+   <p>Get a ping when friends add or book something, plus reminders a month, 2 weeks and 1 week before.</p>
+   <button class="btn pri" id="pushBtn">Turn on notifications</button>
+   <p class="msg" id="pushMsg"></p>
+  </div>
+  <div class="sec">
+   <h3>Your calendar</h3>
+   <p>Subscribe once and everything you’re booked or interested in appears in your own calendar and keeps updating. Plans you’re only interested in show as “Maybe”.</p>
+   <div class="row" style="margin-bottom:10px"><a class="btn pri" id="calSub">Add to Apple Calendar</a><button class="btn" id="calCopy">Copy link</button></div>
+   <ol class="steps"><li><b>Google Calendar:</b> on a computer, open calendar.google.com, then Other calendars, + , From URL, and paste the link.</li><li><b>Outlook:</b> Add calendar, Subscribe from web, and paste the link.</li></ol>
+   <p style="font-size:13px">Keep this link to yourself. It shows your own plans.</p>
+  </div>
+  <div class="sec" id="mailSec">
+   <h3>Add bookings automatically</h3>
+   <p>Forward ticket emails to your own diary address and they’re added as booked. Nobody sees your inbox. Only the emails you forward reach the diary, and newsletters are ignored.</p>
+   <div class="code" id="inbox"></div>
+   <div class="row" style="margin-bottom:12px"><button class="btn" id="inboxCopy">Copy address</button></div>
+   <p><b>Set it up once in Gmail (on a computer):</b></p>
+   <ol class="steps">
+    <li>Settings (cog), See all settings, Forwarding and POP/IMAP, Add a forwarding address. Paste your diary address.</li>
+    <li>Gmail sends a confirmation code. It appears at the top of this screen within a minute. Type it into Gmail.</li>
+    <li>Back in Gmail, search for: <span class="code" style="display:block;margin:6px 0" id="filterQ"></span>then open the search options, choose Create filter, tick Forward it to, and pick your diary address.</li>
+   </ol>
+   <p>Not on Gmail? You can always forward a confirmation by hand to the same address.</p>
+  </div>
+  <div class="sec">
+   <h3>Invite friends</h3>
+   <p>Anyone with this link can join the diary, so only share it with the group.</p>
+   <div class="row"><a class="btn wa" id="inviteWa" target="_blank" rel="noopener">Send on WhatsApp</a><button class="btn" id="inviteCopy">Copy link</button></div>
+  </div>
+  <div class="sec"><button class="btn" id="logout">Sign out on this phone</button></div>
+ </div>
+</div>
+
+<div class="toast" id="toast" role="status" hidden></div>
+<script src="/app.js"></script>
+</body>
+</html>
