@@ -17,6 +17,14 @@ const hash = s => { let h = 2166136261; for (const c of String(s)) h = Math.imul
 const look = () => document.documentElement.dataset.look || 'salon';
 
 let me = null, members = [], events = [], today = '', tab = 'diary', showOut = false, openId = null, clash = {};
+let parsedArt = 'image';
+function paintPreview() {
+  const box = $('#prevPoster'), sw = $('#artSwitch');
+  box.hidden = sw.hidden = !parsedImage;
+  if (!parsedImage) return;
+  box.innerHTML = parsedArt === 'abstract' ? art($('#e_title').value || 'new', $('#e_kind').value) : `<img src="${esc(parsedImage)}" alt="" referrerpolicy="no-referrer" onerror="this.parentNode.hidden=true;document.getElementById('artSwitch').hidden=true">`;
+  sw.textContent = parsedArt === 'abstract' ? 'Use event picture' : 'Use abstract poster instead';
+}
 let editId = null, stage = 'in', confirmDel = false, shots = [], settings = null, parsedImage = '', seen = null;
 
 async function api(path, opts = {}) {
@@ -66,7 +74,7 @@ function art(seed, kind) {
   if (style === 'split') g += `<path d="M0 0H100V${40 + r() * 30}L0 ${30 + r() * 40}Z" fill="${c[0]}"/><circle cx="${30 + r() * 40}" cy="${45 + r() * 15}" r="${14 + r() * 10}" fill="${c[1]}"/><rect x="8" y="80" width="${30 + r() * 50}" height="3" fill="${c[2] || c[0]}"/>`;
   return `<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${g}</svg>`;
 }
-const poster = (e, cls = '') => `<div class="poster ${cls}">${art(e.id || e.title || 'x', e.kind)}${httpsUrl(e.image) ? `<img src="${esc(e.image)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}</div>`;
+const poster = (e, cls = '') => `<div class="poster ${cls}">${art(e.id || e.title || 'x', e.kind)}${httpsUrl(e.image) && e.art !== 'abstract' ? `<img src="${esc(e.image)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}</div>`;
 
 function whoLine(e) {
   const b = people(e, 'booked'), i = people(e, 'in');
@@ -150,7 +158,8 @@ function renderDetail() {
    <dl class="dl">${det.map(([a, b]) => `<dt>${a}</dt><dd>${esc(b).replace(/\n/g, '<br>')}</dd>`).join('')}${url ? `<dt>Link</dt><dd><a href="${esc(url)}" target="_blank" rel="noopener">Event page</a></dd>` : ''}</dl>
    ${priv.length ? `<dl class="dl">${priv.map(([a, b]) => `<dt>${a}</dt><dd>${esc(b)}</dd>`).join('')}</dl><p class="private">Only you can see your ref and price.</p>` : ''}
    <div class="row" style="margin-top:12px"><a class="btn wa" href="${esc(waLink(e))}" target="_blank" rel="noopener">Share on WhatsApp</a>
-   ${st === 'booked' ? `<button class="btn" data-act="showBooking">Ticket details</button>` : ''}<button class="btn" data-act="edit" data-id="${esc(e.id)}">Edit</button></div>`;
+   ${st === 'booked' ? `<button class="btn" data-act="showBooking">Ticket details</button>` : ''}<button class="btn" data-act="edit" data-id="${esc(e.id)}">Edit</button>
+   ${httpsUrl(e.image) ? `<button class="btn" data-act="art" data-id="${esc(e.id)}">${e.art === 'abstract' ? 'Use event picture' : 'Use abstract poster instead'}</button>` : ''}</div>`;
 }
 function waLink(e) {
   const lead = mine(e) === 'booked' ? `I’ve booked ${e.title}` : `Anyone fancy ${e.title}?`;
@@ -168,6 +177,13 @@ document.addEventListener('click', async ev => {
   const open = t.closest('[data-open]'); if (open) { openEvent(open.dataset.open); return; }
   const act = t.closest('[data-act]'); if (!act) return;
   if (act.dataset.act === 'edit') openAdd(events.find(e => e.id === act.dataset.id));
+  if (act.dataset.act === 'art') {
+    const e = events.find(x => x.id === act.dataset.id), art = e.art === 'abstract' ? 'image' : 'abstract';
+    e.art = art; render(); act.disabled = true;
+    try { await api('/api/events/' + e.id, { method: 'PATCH', body: { art } }); toast(art === 'abstract' ? 'Showing the abstract poster for everyone.' : 'Showing the event picture for everyone.'); }
+    catch (err) { toast(err.message); await refresh(); }
+    return;
+  }
   if (act.dataset.act === 'showBooking') { const b = $('#bookBoxD'); if (b) b.hidden = !b.hidden; }
   if (act.dataset.act === 'saveBooking') {
     const booking = {}; for (const i of document.querySelectorAll('#bookBoxD [data-b]')) booking[i.dataset.b] = i.value;
@@ -273,9 +289,8 @@ $('#stage').onclick = ev => { const b = ev.target.closest('[data-s]'); if (b) se
 function fill(d) {
   for (const f of F) $('#e_' + f).value = d[f] || (f === 'kind' ? 'gig' : '');
   for (const f of ['seats', 'platform', 'ref', 'price']) $('#b_' + f).value = d[f] || '';
-  parsedImage = httpsUrl(d.image);
-  $('#prevPoster').hidden = !parsedImage;
-  if (parsedImage) $('#prevPoster').innerHTML = `<img src="${esc(parsedImage)}" alt="" referrerpolicy="no-referrer" onerror="this.parentNode.hidden=true">`;
+  parsedImage = httpsUrl(d.image); parsedArt = d.art === 'abstract' ? 'abstract' : 'image';
+  paintPreview();
 }
 function showStep(n) { for (const i of [1, 2, 3]) $('#step' + i).hidden = i !== n; }
 function openAdd(e) {
@@ -291,6 +306,7 @@ function openAdd(e) {
   (e ? $('#e_title') : $('#paste')).focus();
 }
 $('#addBtn').onclick = () => openAdd(null);
+$('#artSwitch').onclick = () => { parsedArt = parsedArt === 'abstract' ? 'image' : 'abstract'; paintPreview(); };
 $('#byHand').onclick = () => { $('#step2Sub').textContent = 'Fill in what you know.'; showStep(2); $('#e_title').focus(); };
 async function shrink(file) {
   const img = await createImageBitmap(file).catch(() => null); if (!img) return null;
@@ -326,7 +342,7 @@ $('#addForm').onsubmit = async ev => {
   if (!d.title) { m.textContent = 'Add a name for the plan.'; $('#e_title').focus(); return; }
   if (!d.date) { m.textContent = 'Add a date.'; $('#e_date').focus(); return; }
   if (d.url && !httpsUrl(d.url)) { m.textContent = 'The link should start with https://'; $('#e_url').focus(); return; }
-  const event = { ...d, start_time: d.start, end_time: d.end, image: parsedImage };
+  const event = { ...d, start_time: d.start, end_time: d.end, image: parsedImage, art: parsedArt };
   $('#saveBtn').disabled = true; m.classList.remove('err'); m.textContent = 'Saving…';
   try {
     if (editId) { await api('/api/events/' + editId, { method: 'PATCH', body: event }); closeSheets(); await refresh(); toast('Saved.'); }

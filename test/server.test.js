@@ -103,3 +103,16 @@ test('calendar feed', async () => {
   assert.match(t, /Booking ref: DICE-999/);
   assert.match(t, /DTSTART:\d{8}T203000/);
 });
+
+test('per-event picture switch', async () => {
+  const r = await call('/api/events', { method: 'POST', cookie: S.alex, body: { event: { title: 'Poster Test', kind: 'gig', date: plus(50), image: 'https://example.com/a.jpg' }, status: 'in' } });
+  let ev = (await call('/api/me', { cookie: S.sam })).data.events.find(e => e.id === r.data.id);
+  assert.equal(ev.art, 'image'); assert.equal(ev.image, 'https://example.com/a.jpg');
+  assert.equal((await call('/api/events/' + r.data.id, { method: 'PATCH', cookie: S.sam, body: { art: 'abstract' } })).status, 200);
+  ev = (await call('/api/me', { cookie: S.alex })).data.events.find(e => e.id === r.data.id);
+  assert.equal(ev.art, 'abstract'); assert.equal(ev.title, 'Poster Test'); assert.equal(ev.image, 'https://example.com/a.jpg');
+  await call('/api/events/' + r.data.id, { method: 'PATCH', cookie: S.sam, body: { art: 'image' } });
+  assert.equal((await call('/api/me', { cookie: S.alex })).data.events.find(e => e.id === r.data.id).art, 'image');
+  const bad = await call('/api/events', { method: 'POST', cookie: S.alex, body: { event: { title: 'X', date: plus(51), image: 'javascript:alert(1)' }, status: 'in' } });
+  assert.equal((await call('/api/me', { cookie: S.alex })).data.events.find(e => e.id === bad.data.id).image, '');
+});
